@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MouseFlow settings</title>
+<link rel="icon" href="../icons/icon32.png">
+<link rel="stylesheet" href="../ui/page.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="side" aria-label="Sections">
+    <div class="brand"><span id="brandIcon"></span>MouseFlow</div>
+    <a href="#overview" class="on">Overview</a>
+    <a href="#shortcuts">Mouse shortcuts</a>
+    <a href="#keyboard">Keyboard shortcuts</a>
+    <a href="#clipboard">Clipboard</a>
+    <a href="#history">History</a>
+    <a href="#gestures">Gestures</a>
+    <a href="#radial">Quick wheel</a>
+    <a href="#sites">Websites</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#try">Try it</a>
+    <div class="grow"></div>
+    <label class="master"><input type="checkbox" class="switch" data-key="enabled"> Enabled</label>
+  </nav>
+
+  <main>
+    <header class="pageHeader">
+      <div><p class="eyebrow">YOUR MOUSE. YOUR FLOW.</p><h1>Make every click count.</h1>
+      <p class="muted">Set up shortcuts that work the way you do.</p></div>
+      <span id="saveState" class="saveState" role="status" aria-live="polite">All changes saved</span>
+    </header>
+    <div class="quickLinks"><a class="primaryLink" href="#shortcuts">Customize paste &amp; shortcuts <span aria-hidden="true">&rarr;</span></a><a href="#try">Try your setup <span aria-hidden="true">&rarr;</span></a></div>
+    <!-- Overview -->
+    <section id="overview">
+      <h2>Your mouse at a glance</h2>
+      <p class="lead">Choose a button to explore its actions.</p>
+      <div class="diagram">
+        <svg id="mouseSvg" viewBox="0 0 180 270" width="140" height="210" role="group" aria-label="Mouse buttons">
+          <path class="zone" data-zone="left" tabindex="0" role="button" aria-label="Left button"
+            d="M88 10 C48 12 22 40 20 92 L20 104 L88 104 Z"/>
+          <path class="zone" data-zone="right" tabindex="0" role="button" aria-label="Right button"
+            d="M92 10 C132 12 158 40 160 92 L160 104 L92 104 Z"/>
+          <path class="body" d="M20 108 L160 108 L160 170 C160 228 130 260 90 260 C50 260 20 228 20 170 Z"/>
+          <rect class="zone wheel" data-zone="middle" tabindex="0" role="button" aria-label="Middle button and wheel"
+            x="80" y="34" width="20" height="44" rx="10"/>
+        </svg>
+        <div class="zoneInfo" id="zoneInfo" aria-live="polite"></div>
+      </div>
+      <div class="group">
+        <div class="row"><div class="text">Theme</div>
+          <select data-key="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+        <div class="row"><div class="text">Confirmations<p>A short note by the cursor after an action. Errors always show.</p></div>
+          <input type="checkbox" class="switch" data-key="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Clipboard -->
+    <section id="clipboard">
+      <h2>Clipboard</h2>
+      <div class="group">
+        <div class="row"><div class="text">Auto copy<p>Copy text you drag over or double-click.</p></div>
+          <input type="checkbox" class="switch" data-key="autoCopy"></div>
+        <div class="row"><div class="text">Auto copy in text fields<p>Drag to select text in inputs and editors. Password and payment fields stay protected. Double-click Paste keeps the existing clipboard.</p></div>
+          <input type="checkbox" class="switch" data-key="autoCopyInEditable"></div>
+        <div class="row"><div class="text">Selection toolbar</div>
+          <input type="checkbox" class="switch" data-key="selectionToolbar"></div>
+        <div class="row"><div class="text">Minimum selection</div>
+          <input type="range" min="1" max="20" step="1" data-key="minSelection"><span class="val" data-val="minSelection" data-unit=" chars"></span></div>
+        <div class="row"><div class="text">Remove extra whitespace on copy</div>
+          <input type="checkbox" class="switch" data-key="trimOnCopy"></div>
+        <div class="row"><div class="text">Append separator</div>
+          <select data-key="appendSeparator"><option value="&#10;">New line</option><option value="&#10;&#10;">Blank line</option><option value=" ">Space</option><option value=", ">Comma</option><option value="">None</option></select></div>
+        <div class="row"><div class="text">Paste format</div>
+          <select data-key="pasteFormat"><option value="auto">Keep formatting</option><option value="plain">Plain text</option></select></div>
+        <div class="row"><div class="text">Translate into</div>
+          <select data-key="translateTo" id="langSelect"></select></div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="history">
+      <h2>History</h2>
+      <p class="lead">Stored in this browser profile. Recognized sensitive fields are skipped; detection is heuristic.</p>
+      <div class="group">
+        <div class="row"><div class="text">Record copies</div>
+          <input type="checkbox" class="switch" data-key="captureCopies"></div>
+        <div class="row"><div class="text">Delete after</div>
+          <select data-key="historyExpiry" id="expirySelect"></select></div>
+        <div class="row"><div class="text">Keep at most</div>
+          <input type="range" min="10" max="200" step="10" data-key="historyLimit"><span class="val" data-val="historyLimit" data-unit=" items"></span></div>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="histQ" placeholder="Search" aria-label="Search history">
+        <span class="grow"></span>
+        <button id="clearUnpinned" class="plain">Clear unpinned</button>
+        <button id="clearAll" class="plain danger">Clear all</button>
+      </div>
+      <ul class="list" id="histList"></ul>
+
+      <h3 class="sub">Snippets</h3>
+      <form id="snipForm" class="snipForm">
+        <input type="text" id="snipTitle" placeholder="Name (optional)" aria-label="Snippet name">
+        <textarea id="snipText" rows="2" placeholder="Text" aria-label="Snippet text" required></textarea>
+        <div class="acts"><button type="button" id="snipCancel" class="plain" hidden>Cancel</button><button type="submit" class="primary" id="snipSave">Add snippet</button></div>
+      </form>
+      <ul class="list" id="snipList"></ul>
+    </section>
+
+    <!-- Gestures -->
+    <section id="gestures">
+      <h2>Gestures</h2>
+      <p class="lead">Hold right, drag, release. Return to the start, left-click or press Esc to cancel.</p>
+      <div class="group">
+        <div class="row"><div class="text">Gestures</div><input type="checkbox" class="switch" data-key="gestures"></div>
+        <div class="row"><div class="text">Trail and preview</div>
+          <input type="checkbox" class="switch" data-key="gestureTrail"></div>
+        <div class="row"><div class="text">Movement threshold<p>Higher avoids accidental gestures.</p></div>
+          <input type="range" min="6" max="60" step="1" data-key="gestureThreshold"><span class="val" data-val="gestureThreshold" data-unit=" px"></span></div>
+      </div>
+      <div class="compass" id="compass"></div>
+      <button class="plain link" id="resetGestures">Restore defaults</button>
+    </section>
+
+    <!-- Shortcuts -->
+    <section id="shortcuts">
+      <div class="sectionTitle"><h2>Mouse shortcuts</h2><span id="bindingCount" class="badge"></span></div>
+      <p class="lead">Pick an input, choose an action. Every change is saved automatically.</p>
+      <div class="pasteCard">
+        <div><h3>Change your paste shortcut</h3><p class="muted">Choose the mouse input you want to use for Paste.</p></div>
+        <label for="pasteBinding">Paste with</label><select id="pasteBinding" aria-describedby="pasteSummary pasteHint"></select>
+        <p id="pasteSummary" role="status"></p>
+        <p id="pasteHint" class="muted small">Choosing here moves Paste from its previous mouse input. To use several inputs, assign Paste in the list below. Right-drag Paste is managed in Gestures.</p>
+      </div>
+      <div class="bindToolbar">
+        <input type="search" id="bindFilter" placeholder="Find an input or action..." aria-label="Filter shortcuts">
+        <span class="grow"></span>
+        <button id="bindReset" class="plain">Restore defaults</button>
+      </div>
+      <div id="bindings"></div>
+      <p id="bindEmpty" class="emptyState" hidden>No matching shortcuts. Try a button name or action.</p>
+      <div class="group">
+        <div class="row"><div class="text">Middle-button hold time<p>How long to hold the middle button before its hold action runs.</p></div>
+          <input type="range" min="250" max="1000" step="25" data-key="middleHoldMs"><span class="val" data-val="middleHoldMs" data-unit=" ms"></span></div>
+        <div class="row"><div class="text">Long press copies a link<p>A quick middle-click still opens the link in a new tab.</p></div>
+          <input type="checkbox" class="switch" data-key="linkLongPress"></div>
+        <div class="row"><div class="text">Wheel step delay<p>Minimum time between two wheel actions. Raise it for free-spinning wheels.</p></div>
+          <input type="range" min="0" max="400" step="10" data-key="wheelCooldownMs"><span class="val" data-val="wheelCooldownMs" data-unit=" ms"></span></div>
+      </div>
+    </section>
+
+    <section id="keyboard">
+      <div class="sectionTitle"><h2>Keyboard shortcuts</h2><button id="addKey" class="primary">Add shortcut</button></div>
+      <p class="lead">Choose an action, then record your key combination. Use Ctrl or Meta with another key. Common browser and editing shortcuts are reserved.</p>
+      <div id="keyBindings"></div>
+      <p id="keyEmpty" class="emptyState">No keyboard shortcuts yet. Add one to get started.</p>
+      <p id="keyMessage" class="muted small" role="status" aria-live="polite">Keyboard shortcuts work on supported webpages, including text fields. Press Esc to cancel recording.</p>
+    </section>
+
+    <!-- Radial -->
+    <section id="radial">
+      <h2>Quick wheel</h2>
+      <p class="lead">Hold right still, move toward an action, release. Release in the centre to cancel.</p>
+      <div class="group">
+        <div class="row"><div class="text">Quick wheel</div><input type="checkbox" class="switch" data-key="radial"></div>
+        <div class="row"><div class="text">Hold time</div>
+          <input type="range" min="250" max="1000" step="25" data-key="radialHoldMs"><span class="val" data-val="radialHoldMs" data-unit=" ms"></span></div>
+      </div>
+      <table class="ctx">
+        <tbody id="radialCtx"></tbody>
+      </table>
+    </section>
+
+    <!-- Sites -->
+    <section id="sites">
+      <h2>Websites</h2>
+      <p class="lead">MouseFlow is off on these sites and their subdomains.</p>
+      <form class="toolbar" id="siteForm">
+        <input type="text" id="siteInput" placeholder="example.com" aria-label="Website to exclude">
+        <button type="submit">Exclude</button>
+      </form>
+      <ul class="list" id="siteList"></ul>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <ul class="facts">
+        <li>No account, backend or analytics. Search, Translate and opening URLs use external services.</li>
+        <li>History, snippets and settings stay in this browser profile and are not synced.</li>
+        <li>Recognized password, payment and one-time-code fields are skipped. Exclude sensitive sites; detection cannot identify every secret.</li>
+        <li>Local history and snippets are not encrypted by MouseFlow. Settings exports include saved snippets.</li>
+        <li>Pasting gives content to the destination page. Rich HTML may include remote images.</li>
+        <li>What you paste from the clipboard is never saved to history.</li>
+        <li>Search and Translate send the selected text only when you choose them.</li>
+      </ul>
+      <div class="toolbar">
+        <button id="exportBtn" class="plain">Export settings</button>
+        <button id="importBtn" class="plain">Import</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <span class="grow"></span>
+        <button id="resetAll" class="plain">Reset settings</button>
+        <button id="wipeAll" class="plain danger">Delete all data</button>
+      </div>
+    </section>
+
+    <!-- Try -->
+    <section id="try">
+      <h2>Try it</h2>
+      <div class="try">
+        <p class="sample">Drag over this sentence to copy it. Hold the middle button on
+          <a href="https://example.com/">this link</a> to copy the link.</p>
+        <input type="text" placeholder="Middle-click to paste" aria-label="Practice input">
+        <textarea rows="3" placeholder="Hold the middle button for clipboard history" aria-label="Practice text area"></textarea>
+        <div class="rich" contenteditable="true" aria-label="Practice rich text">Rich text — <b>formatting</b> is kept when pasting.</div>
+        <div class="pad">Right-drag for gestures · hold right still for the quick wheel</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="flash" class="flash" role="status" aria-live="polite"></div>
+
+<script src="../lib/defaults.js"></script>
+<script src="../lib/core.js"></script>
+<script src="../ui/icons.js"></script>
+<script src="options.js"></script>
+<!-- The content script also runs here so the "Try it" area works. -->
+<script src="../content/base.js"></script>
+<script src="../content/clipboard.js"></script>
+<script src="../content/actions.js"></script>
+<script src="../content/mouse.js"></script>
+<script src="../content/main.js"></script>
+</body>
+</html>

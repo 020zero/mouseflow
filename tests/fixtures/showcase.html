@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MouseFlow demo workspace</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf3f2; color: #18302f; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 1060px; margin: 56px auto; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .brand { font-weight: 750; font-size: 22px; letter-spacing: -.8px; }
+  .pill { font-size: 12px; color: #35605b; background: #dbe9e6; border-radius: 30px; padding: 7px 16px; }
+  .eyebrow { color: #39726a; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+  h1 { margin: 8px 0; font-size: 46px; line-height: 1.18; letter-spacing: -2px; }
+  .intro { margin: 16px 0 32px; color: #526c68; max-width: 700px; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+  .card { background: #fff; border: 1px solid #d7e2df; border-radius: 18px; padding: 28px; min-height: 310px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .hint { color: #63807a; font-size: 13px; }
+  textarea { width: 100%; height: 140px; border: 1px solid #bed4ce; background: #f9fcfb; border-radius: 10px; margin-top: 12px; padding: 16px; font: inherit; resize: none; }
+  footer { display: flex; gap: 28px; margin-top: 28px; color: #526c68; font-size: 13px; }
+  #pad { background: linear-gradient(145deg, #fdfefe, #e4f3ef); }
+</style>
+<main>
+  <header><div class="brand">MouseFlow / workspace</div><span class="pill">Sample content · local demo</span></header>
+  <div class="eyebrow">LESS REACHING. MORE DOING.</div>
+  <h1>Keep your ideas moving.</h1>
+  <p class="intro">Copy a thought, paste a note, move between tabs. A few familiar mouse actions keep your browser workflow within reach.</p>
+  <div class="grid">
+    <section class="card"><h2>Your next idea</h2><div class="hint">Middle-click to paste. Hold to open clipboard history.</div><textarea id="notes" placeholder="Capture something worth keeping…"></textarea></section>
+    <section class="card" id="pad"><h2>A shortcut in every direction</h2><div class="hint">Hold right to open the action wheel. Drag and release for a gesture.</div></section>
+  </div>
+  <footer><span>Smart copy</span><span>Clipboard history</span><span>Mouse gestures</span><span>Contextual actions</span></footer>
+</main>
+</html>

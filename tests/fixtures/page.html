@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MouseFlow fixture</title>
+<style>body{font:16px/1.5 sans-serif;margin:20px;width:900px}input,textarea,.ce{display:block;width:400px;margin:8px 0;font:16px sans-serif}
+.ce{border:1px solid #999;min-height:40px;padding:4px}#scroller{height:80px;overflow:auto;border:1px solid #ccc}
+#pad{height:300px;background:#f4f4f4;margin:10px 0}</style></head>
+<body>
+<p id="p">The quick brown fox jumps over the lazy dog near the river bank today.</p>
+<p id="p2">Second paragraph used for native copy capture.</p>
+<p><a id="lnk" href="page2.html">Go to page two</a> and <img id="img" src="pixel.png" width="40" height="20" alt="pixel"></p>
+<input id="in" type="text" value="">
+<textarea id="ta" rows="3"></textarea>
+<div id="ce" class="ce" contenteditable="true">start</div>
+<div id="pm" class="ce" contenteditable="true">editor</div>
+<input id="pw" type="password" value="hunter2secret">
+<input id="cc" type="text" autocomplete="cc-number" value="4111111111111111">
+<input id="react" type="text" value="">
+<div id="pad"></div>
+<div style="height:2000px"></div>
+<script>
+  // Record what the page sees, in the page's own world.
+  window.__ctx = [];
+  document.addEventListener('contextmenu', e => window.__ctx.push({ prevented: e.defaultPrevented }));
+  window.__clicks = 0;
+  document.getElementById('lnk').addEventListener('click', () => window.__clicks++);
+  // A ProseMirror-like editor that owns its paste pipeline.
+  document.getElementById('pm').addEventListener('paste', e => {
+    e.preventDefault();
+    const t = e.clipboardData.getData('text/plain');
+    document.getElementById('pm').textContent += '[PM:' + t + ']';
+  });
+  // A React-style controlled input mirrors its value from input events.
+  window.__reactValue = '';
+  document.getElementById('react').addEventListener('input', e => { window.__reactValue = e.target.value; });
+</script>
+</body></html>

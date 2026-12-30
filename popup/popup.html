@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MouseFlow</title>
+<link rel="stylesheet" href="../ui/page.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <span id="logo"></span><h1>MouseFlow</h1><span class="grow"></span>
+  <input type="checkbox" class="switch" id="enabled" aria-label="MouseFlow enabled">
+</header>
+<div class="site" id="siteRow">
+  <div class="text"><div id="host" class="host"></div><div id="siteState" class="muted small"></div></div>
+  <input type="checkbox" class="switch" id="siteOn" aria-label="Active on this site">
+</div>
+<a class="shortcutLink" id="openShortcuts" href="../options/options.html#shortcuts">Customize mouse shortcuts <span aria-hidden="true">&rarr;</span></a>
+<div class="grid" id="actions"></div>
+<div class="sect"><span>Recent</span><span class="grow"></span><span class="muted small">Click to copy</span></div>
+<ul id="recent" class="recent"></ul>
+<footer><button id="openSettings" class="plain"><span id="gear"></span>Settings</button>
+  <span class="grow"></span><span id="status" class="muted small" role="status"></span></footer>
+<script src="../lib/defaults.js"></script>
+<script src="../lib/core.js"></script>
+<script src="../ui/icons.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "MouseFlow",
+  "author": "020zero",
+  "homepage_url": "https://github.com/020zero/mouseflow",
+  "version": "1.0.1",
+  "description": "Copy, paste, navigate and manage tabs with a three-button mouse: smart copy, middle-click paste, clipboard history, gestures and a quick action wheel.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "MouseFlow",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "clipboardRead",
+    "clipboardWrite",
+    "offscreen",
+    "sessions",
+    "search",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/defaults.js",
+        "lib/core.js",
+        "ui/icons.js",
+        "content/base.js",
+        "content/clipboard.js",
+        "content/actions.js",
+        "content/mouse.js",
+        "content/main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

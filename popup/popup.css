@@ -1,0 +1,26 @@
+body{width:316px;padding:0}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.grow{flex:1}
+.site{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.site .text{flex:1;min-width:0}
+.site .host{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px}
+.grid button{justify-content:flex-start;border-color:transparent;height:30px;padding:0 8px;white-space:nowrap;font-size:12px;min-width:0}
+.grid button:disabled{opacity:.45}
+.sect{display:flex;align-items:center;padding:6px 12px 2px;border-top:1px solid var(--line);font-weight:500}
+.recent{list-style:none;margin:0;padding:2px 6px 6px;max-height:200px;overflow:auto}
+.recent li{padding:5px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.recent li:hover{background:var(--hover)}
+.recent li.empty{color:var(--muted);cursor:auto}.recent li.empty:hover{background:none}
+footer{display:flex;align-items:center;gap:8px;padding:6px 8px;border-top:1px solid var(--line)}
+footer button{gap:6px}
+
+body{width:360px;background:var(--side)}
+header{padding:18px;gap:10px}header h1{font-size:18px;font-weight:750;letter-spacing:-.4px}#logo{color:var(--accent)}
+.site{margin:14px 14px 10px;border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--bg)}
+.site .host{font-size:14px;font-weight:650}.site .small{font-size:11px;line-height:1.6;margin-top:3px}
+.shortcutLink{display:flex;justify-content:space-between;align-items:center;background:var(--soft);color:var(--accent);margin:0 14px 12px;padding:11px 12px;border-radius:9px;font-size:12px;font-weight:650}
+.grid{padding:0 12px 14px;gap:6px}.grid button{height:38px;border:1px solid var(--line);border-radius:8px;font-size:11px;gap:7px;padding:0 9px}
+.sect{padding:13px 18px 6px;font-size:12px}.recent{padding:4px 10px 10px}.recent li{padding:8px;border-radius:7px;font-size:12px}
+.recent li.empty{padding:20px 10px;text-align:center}
+footer{padding:10px 12px}footer button{font-size:12px}#status{font-size:10px}
