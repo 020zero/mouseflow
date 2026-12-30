@@ -22,7 +22,7 @@ to a standard three-button mouse. No account, backend or telemetry.
 | Feature | How it works |
 | --- | --- |
 | Smart copy | Select text to copy it; use the selection toolbar for copy, search, translate and text transformations. |
-| Middle-click paste | Paste at the caret in supported inputs, textareas and rich-text editors. Hold to open clipboard history. |
+| Double-click paste | Paste at the caret in supported inputs, textareas and rich-text editors. Hold to open clipboard history. |
 | Mouse gestures | Hold the right button, drag in a direction and release to navigate, copy, paste or manage tabs. |
 | Quick action wheel | Hold right without moving, then choose an action suited to the page, selection, link or field. |
 | Custom shortcuts | Assign mouse chords, wheel combinations and optional keyboard shortcuts to actions. |
