@@ -12,7 +12,7 @@
 </p>
 
 MouseFlow is a Manifest V3 extension for Chrome and Edge that brings smart copy,
-middle-click paste, clipboard history, mouse gestures and a contextual action wheel
+Double-click paste, clipboard history, mouse gestures and a contextual action wheel
 to a standard three-button mouse. No account, backend or telemetry.
 
 ![MouseFlow settings in dark mode](docs/images/settings-dark.png)
